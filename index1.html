@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colorful Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    }
+
+    .calculator {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .display {
+      background: #1e1e2f;
+      color: #00ff9c;
+      font-size: 2.2rem;
+      padding: 15px;
+      text-align: right;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      min-width: 270px;
+      box-shadow: inset 0 0 5px #000;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 65px);
+      gap: 12px;
+    }
+
+    button {
+      font-size: 1.4rem;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #3b3b4f;
+      color: #fff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.1s, background 0.3s;
+    }
+
+    button:hover {
+      background: #505066;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .operator {
+      background: #ff9800;
+    }
+
+    .operator:hover {
+      background: #ffa726;
+    }
+
+    .equal {
+      background: #4caf50;
+      grid-column: span 2;
+    }
+
+    .equal:hover {
+      background: #66bb6a;
+    }
+
+    .clear {
+      background: #f44336;
+    }
+
+    .clear:hover {
+      background: #ef5350;
+    }
+
+    .backspace {
+      background: #1976d2;
+    }
+
+    .backspace:hover {
+      background: #42a5f5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button onclick="clearDisplay()" class="clear">C</button>
+      <button onclick="backspace()" class="backspace">←</button>
+      <button onclick="append('%')" class="operator">%</button>
+      <button onclick="append('/')" class="operator">÷</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('*')" class="operator">×</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('-')" class="operator">−</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="append('+')" class="operator">+</button>
+
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button onclick="calculate()" class="equal">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function append(value) {
+      if (display.innerText === '0' || display.innerText === 'Error') {
+        display.innerText = value;
+      } else {
+        display.innerText += value;
+      }
+    }
+
+    function clearDisplay() {
+      display.innerText = '0';
+    }
+
+    function backspace() {
+      if (display.innerText === 'Error' || display.innerText.length === 1) {
+        display.innerText = '0';
+      } else {
+        display.innerText = display.innerText.slice(0, -1);
+      }
+    }
+
+    function calculate() {
+      try {
+        const result = eval(display.innerText.replace(/÷/g, '/').replace(/×/g, '*'));
+        display.innerText = result;
+      } catch {
+        display.innerText = 'Error';
+      }
+    }
+  </script>
+
+</body>
+</html>
